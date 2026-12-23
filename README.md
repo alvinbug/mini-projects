@@ -1,2 +1,3 @@
 # mini-projects
-Este repositorio contiene pequeños trabajos que ayudan a reforzar los conocimientos de programación
+
+A collection of small programming projects and experiments built while learning web development and Python.
