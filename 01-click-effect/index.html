@@ -1,13 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
-    <title>Click Effect</title>
+    <title>Click Effect · Mini Projects</title>
   </head>
   <body>
-    <div class="circulo"></div>
+    <header>
+      <h1><span>01</span> Click Effect</h1>
+      <a
+        href="https://github.com/alvinbug/mini-projects/tree/main/01-click-effect"
+      >
+        Ver código <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <button id="lienzo" type="button">
+      <span class="guia">
+        <svg viewBox="0 0 240 240" aria-hidden="true">
+          <g fill="none" stroke="currentColor">
+            <circle cx="120" cy="120" r="118" opacity=".09" />
+            <circle cx="120" cy="120" r="84" opacity=".16" />
+            <circle cx="120" cy="120" r="52" opacity=".30" />
+            <circle cx="120" cy="120" r="24" opacity=".6" />
+          </g>
+          <circle cx="120" cy="120" r="8" fill="currentColor" />
+          <path
+            d="M129 128 169 148 151 152 145 170Z"
+            fill="#fffdf6"
+            stroke="#171715"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="instruccion">Hacé clic donde quieras</span>
+        <span class="tactil">Tocá donde quieras</span>
+      </span>
+    </button>
+
     <script src="script.js"></script>
   </body>
 </html>

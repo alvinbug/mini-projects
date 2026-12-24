@@ -1,28 +1,161 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
+  --acento: #ffa478;
   margin: 0;
+  background: #171715;
+  color: #fffdf6;
+  font-family: system-ui, sans-serif;
+}
+
+/* La misma cabecera para cada ejercicio. */
+header {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  padding: clamp(16px, 4vw, 48px) clamp(20px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+h1 span {
+  margin-right: 10px;
+  font: 14px monospace;
+  opacity: 0.75;
+}
+
+a {
+  padding: 12px 0;
+  color: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Toda la superficie funciona con el ratón, el tacto y el teclado. */
+#lienzo {
+  display: grid;
+  place-items: center;
+  width: 100%;
   min-height: 100vh;
-  background-color: #101010;
+  min-height: 100dvh;
+  padding: 84px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: crosshair;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#lienzo:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: -6px;
+}
+
+.guia {
+  font-size: clamp(19px, 3vw, 24px);
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  pointer-events: none;
+  transition: opacity 250ms ease-out 700ms;
+}
+
+.guia svg {
+  display: block;
+  width: clamp(166px, 33vmin, 252px);
+  margin: 0 auto 32px;
+  color: var(--acento);
+}
+
+.tactil {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .instruccion {
+    display: none;
+  }
+  .tactil {
+    display: inline;
+  }
+}
+
+/* Al tocar, la guía se oculta para que se vea la onda. */
+body:has(.circulo) .guia {
+  opacity: 0;
+  transition: opacity 90ms ease-out;
 }
 
 .circulo {
   position: fixed;
-  width: 20px;
-  height: 20px;
-  background-color: white;
+  width: 160px;
+  height: 160px;
   border-radius: 50%;
-  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, var(--acento) 7%, transparent 8%);
+  border: 2px solid var(--acento);
   pointer-events: none;
-  animation: expandir 600ms ease-out forwards;
+  animation: expandir 700ms ease-out forwards;
+}
+
+.circulo::after {
+  content: "";
+  position: absolute;
+  inset: 21%;
+  border: 2px solid currentColor;
+  border-radius: 50%;
 }
 
 @keyframes expandir {
-  0% {
+  from {
+    transform: translate(-50%, -50%) scale(0.12);
+  }
+  to {
     transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@media (max-height: 440px) {
+  #lienzo {
+    padding: 68px 12px 18px;
+  }
+  .guia svg {
+    width: 116px;
+    margin-bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guia,
+  body:has(.circulo) .guia {
+    transition: none;
     opacity: 1;
   }
-
-  100% {
-    transform: translate(-50%, -50%) scale(3);
-    opacity: 0;
+  .circulo {
+    transform: translate(-50%, -50%) scale(0.3);
+    animation: destello 300ms forwards;
+  }
+  @keyframes destello {
+    to {
+      opacity: 0;
+    }
   }
 }
