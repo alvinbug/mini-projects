@@ -1,64 +1,172 @@
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #ffffff;
-  font-family: Arial, sans-serif;
-  transition: background-color 0.4s ease;
-  padding: 20px;
+  --color: rgb(255, 164, 120);
+  --tinta: #000;
+  --papel: #fff;
+  margin: 0;
+  background-color: var(--color);
+  color: var(--tinta);
+  font-family: system-ui, sans-serif;
+  transition: background-color 240ms ease-out;
 }
 
-main {
-  background-color: #ffffff;
-  padding: 40px 32px;
-  border-radius: 24px;
-  text-align: center;
+body.oscuro {
+  --tinta: #fff;
+  --papel: #000;
+}
+
+/* La misma cabecera para cada ejercicio. */
+header {
+  position: absolute;
+  z-index: 1;
   width: 100%;
-  max-width: 360px;
-  border: 1px solid #00000010;
-  box-shadow: 0 10px 40px #00000015;
+  padding: clamp(16px, 4vw, 48px) clamp(20px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
 }
 
 h1 {
-  font-size: 13px;
-  font-weight: 500;
-  color: #737373;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+h1 span {
+  margin-right: 10px;
+  font: 14px monospace;
+  opacity: 0.95;
+}
+
+a {
+  padding: 12px 0;
+  color: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 92px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.muestras {
+  position: relative;
+  width: clamp(84px, 15vmin, 120px);
+  aspect-ratio: 3 / 4;
+  margin: 0 0 48px;
+}
+
+.muestras div {
+  position: absolute;
+  inset: 0;
+  transform-origin: center 92%;
+  border: 6px solid #fffdf8;
+  border-bottom-width: 24px;
+  border-radius: 10px;
+  box-shadow:
+    0 2px 4px #20150614,
+    0 9px 20px #2015061f;
+  transition: background-color 240ms ease-out;
+}
+
+/* El mismo color en una muestra clara, una oscura y una original. */
+.oscura {
+  background: color-mix(in srgb, var(--color) 68%, black);
+  transform: rotate(-26deg) scale(0.9);
+}
+
+.clara {
+  background: color-mix(in srgb, var(--color) 52%, white);
+  transform: rotate(26deg) scale(0.9);
+}
+
+.actual {
+  background: var(--color);
 }
 
 #color {
-  font-family: monospace;
-  font-size: clamp(16px, 5vw, 24px);
-  font-weight: 600;
-  color: #171717;
-  margin: 28px 0;
+  font:
+    500 clamp(22px, 6vw, 48px)/1.2 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: -0.055em;
+  margin: 0 0 28px;
 }
 
 button {
-  width: 100%;
-  padding: 16px;
-  border: none;
-  border-radius: 12px;
-  background-color: #171717;
-  color: #ffffff;
-  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+  min-height: 50px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--tinta);
+  color: var(--papel);
+  font:
+    550 15px system-ui,
+    sans-serif;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: transform 140ms ease-out;
 }
 
-button:hover {
-  background-color: #333333;
+button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
+button:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 4px;
+}
 button:active {
   transform: scale(0.97);
+}
+
+@media (max-height: 480px) {
+  main {
+    padding: 72px 16px 20px;
+  }
+  .muestras {
+    width: 60px;
+    margin-bottom: 22px;
+  }
+  .muestras div {
+    border-width: 4px 4px 14px;
+  }
+  #color {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .muestras div,
+  button {
+    transition: none;
+  }
+  button:active {
+    transform: none;
+  }
 }
